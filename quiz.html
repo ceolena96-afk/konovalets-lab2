@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Інтерактивний тест з методів та ітерацій масивів JavaScript. Лабораторна робота №4, варіант 19.">
+  <title>JS тест: масиви — Чернякова Олена, ТР-51</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="CSS/styles.css">
+  <link rel="stylesheet" href="CSS/quiz.css">
+  <script defer src="js/quiz-bank.js"></script>
+  <script defer src="js/quiz.js"></script>
+</head>
+<body id="top" class="quiz-page">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Євген Коновалець — головна сторінка">
+        <span class="brand-mark" aria-hidden="true">ЄК</span>
+        <span class="brand-name"><strong>Євген Коновалець</strong><small>ІСТОРІЯ ОСОБИСТОСТІ</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Головна навігація">
+        <a class="nav-link" href="index.html">Біографія</a>
+        <a class="nav-link" href="gallery.html">Фотоархів</a>
+        <a class="nav-link" href="contact.html">Контакти</a>
+        <a class="nav-link" href="quiz.html" aria-current="page">Тест JavaScript</a>
+      </nav>
+    </div>
+    <div class="container quiz-author"><strong>Чернякова Олена · ТР-51</strong><span>Варіант 19 · РОБОТА З МАСИВАМИ: МЕТОДИ ТА ІТЕРАЦІЇ</span></div>
+  </header>
+  <main id="main" class="container">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">ЛАБОРАТОРНА РОБОТА №4 / JAVASCRIPT</p>
+      <h1 id="page-title">Робота з масивами:<br>методи та ітерації</h1>
+      <p class="lead">Від першого map до уважного reduce: перевірте, як ви читаєте й перетворюєте масиви. Оберіть складність, розв’яжіть десять завдань і перегляньте пояснення кожної відповіді.</p>
+      <div class="quiz-facts" aria-label="Правила тесту"><span><strong>10</strong> випадкових запитань</span><span><strong>7</strong> типів завдань</span><span><strong>1 бал</strong> за повністю правильну відповідь</span></div>
+    </section>
+    <noscript><p class="quiz-error">Для тестування увімкніть JavaScript у браузері та перезавантажте сторінку.</p></noscript>
+    <section id="setup-panel" class="form-panel" aria-labelledby="setup-title">
+      <div class="form-panel-heading"><p class="section-kicker">01 / ПІДГОТОВКА</p><h2 id="setup-title">Почнімо з вашого рівня</h2><p>У кожному рівні — банк із 15 запитань. У спробу потрапляють усі сім типів завдань.</p></div>
+      <form id="setup-form">
+        <div class="form-grid">
+          <div class="field"><label for="participant-name">Ваше ім’я <span aria-hidden="true">*</span></label><input id="participant-name" name="participantName" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="name-error"><span id="name-error" class="quiz-error" aria-live="polite"></span></div>
+          <div class="field"><label for="participant-group">Ваша група <span aria-hidden="true">*</span></label><input id="participant-group" name="participantGroup" required maxlength="30" placeholder="Наприклад, ТР-51" aria-describedby="group-error"><span id="group-error" class="quiz-error" aria-live="polite"></span></div>
+          <div class="field field--full"><label for="difficulty">Рівень складності <span aria-hidden="true">*</span></label><select id="difficulty" name="difficulty" required aria-describedby="level-hint"><option value="" selected disabled>Оберіть рівень</option><option value="beginner">Початковий — призначення методів</option><option value="intermediate">Середній — callback та ланцюжки</option><option value="advanced">Складний — нюанси та крайові випадки</option></select><span class="field-hint" id="level-hint">Можна повертатися до попередніх відповідей. Час не обмежений.</span></div>
+        </div>
+        <div class="form-actions"><button class="button" type="submit" id="start-button" disabled>Почати тест <span aria-hidden="true">→</span></button></div>
+        <p class="form-note">Обов’язкові поля позначено *. Ім’я, група та підсумок спроби зберігаються лише у вашому браузері. Історію можна очистити нижче.</p>
+      </form>
+    </section>
+    <section id="quiz-panel" class="form-panel" aria-labelledby="quiz-title" hidden>
+      <div class="form-panel-heading"><p class="section-kicker">02 / ПРАКТИКА</p><h2 id="quiz-title">Ваші десять запитань</h2><p id="attempt-label"></p></div>
+      <div class="quiz-progress-copy"><strong id="question-counter"></strong><span id="answered-counter" aria-live="polite"></span></div>
+      <div id="quiz-progress" class="quiz-progress" role="progressbar" aria-label="Кількість заповнених відповідей" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="quiz-progress-fill"></span></div>
+      <form id="answer-form" novalidate>
+        <div id="question-host"></div>
+        <p id="answer-error" class="quiz-error" role="alert"></p>
+        <div class="form-actions quiz-navigation"><button id="previous-button" class="button button--outline" type="button">← Назад</button><button id="next-button" class="button" type="submit">Далі →</button></div>
+      </form>
+    </section>
+    <section id="results-panel" class="form-panel" aria-labelledby="results-title" hidden>
+      <div class="form-panel-heading"><p class="section-kicker">03 / РЕЗУЛЬТАТ</p><h2 id="results-title" tabindex="-1">Спробу завершено</h2><p id="result-person"></p></div>
+      <div class="quiz-score"><strong id="result-score"></strong><div><span id="result-percentage"></span><p id="result-message"></p></div></div>
+      <p id="save-status" class="form-note" role="status"></p>
+      <div class="form-actions"><button id="restart-button" class="button" type="button">Спробувати ще раз</button><a class="button button--outline" href="#review-title">Переглянути відповіді ↓</a></div>
+      <div class="quiz-review-heading"><h2 id="review-title">Розбір відповідей</h2><p>Кожне завдання оцінюється цілим балом. Для кількох відповідей або відповідностей мають збігтися всі елементи.</p></div>
+      <div id="review-list"></div>
+    </section>
+    <section class="form-panel" aria-labelledby="history-title">
+      <div class="form-panel-heading"><p class="section-kicker">ВАШ ПРОГРЕС</p><h2 id="history-title">Останні спроби</h2><p>Показано до п’яти останніх спроб; у браузері зберігаються щонайбільше двадцять.</p></div>
+      <p id="history-status" role="status"></p><ol id="history-list" class="quiz-history"></ol>
+      <button id="clear-history-button" class="button button--outline" type="button" disabled>Очистити історію тесту</button>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>Чернякова Олена · ТР-51</p><p>Лабораторна робота №4 · Варіант 19</p><nav aria-label="Навігація підвалу"><a href="index.html">Біографія</a><a href="#top">На початок ↑</a></nav></div></footer>
+</body>
+</html>
